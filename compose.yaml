@@ -1,9 +1,7 @@
 services:
   app:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: feishu-base-data-sync-demo:latest
+    image: ghcr.io/911061873/feishu-base-data-sync-demo:latest
+    pull_policy: always
     container_name: feishu-base-data-sync-demo
     restart: unless-stopped
     environment:

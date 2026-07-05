@@ -124,7 +124,13 @@ your-domain.example {
 
 ## Docker 部署
 
-镜像采用多阶段构建：Node.js 阶段安装前端依赖并生成 `dist/`，最终 Python 镜像只包含运行依赖、后端源码和前端构建产物。
+GitHub Actions 会在代码推送到 `main` 或创建 `v*` 标签时，自动构建 `linux/amd64`、`linux/arm64` 镜像并发布到：
+
+```text
+ghcr.io/911061873/feishu-base-data-sync-demo:latest
+```
+
+Dockerfile 采用多阶段构建：Node.js 阶段安装前端依赖并生成 `dist/`，最终 Python 镜像只包含运行依赖、后端源码和前端构建产物。
 
 复制环境变量示例并修改为实际域名：
 
@@ -137,10 +143,11 @@ DATA_SOURCE_CONFIG_UI_URI=https://your-domain.example/dataSyncConfig
 APP_PORT=8081
 ```
 
-构建并启动：
+拉取镜像并启动：
 
 ```bash
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
 查看容器状态与日志：
@@ -156,13 +163,20 @@ docker compose logs -f app
 
 ```bash
 git pull
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
 
 停止服务：
 
 ```bash
 docker compose down
+```
+
+如需在本机手动构建镜像：
+
+```bash
+docker build -t feishu-base-data-sync-demo:local .
 ```
 
 ## 开发说明
