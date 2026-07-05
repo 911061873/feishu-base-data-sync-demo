@@ -1,0 +1,45 @@
+# Python 缓存与构建产物
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+
+# Python 虚拟环境与工具缓存
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node.js 依赖与前端构建缓存
+node_modules/
+.vite/
+coverage/
+*.tsbuildinfo
+
+# 本地环境变量（示例文件允许提交）
+.env
+.env.*
+!.env.example
+
+# 日志
+*.log
+pnpm-debug.log*
+npm-debug.log*
+
+# 编辑器与操作系统文件
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Codex/Agent 本地配置
+.codex/
+.agents/
