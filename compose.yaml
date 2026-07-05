@@ -8,5 +8,6 @@ services:
     restart: unless-stopped
     environment:
       DATA_SOURCE_CONFIG_UI_URI: ${DATA_SOURCE_CONFIG_UI_URI:-}
+      APP_PORT: ${APP_PORT:-8081}
     ports:
-      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:${APP_PORT:-8081}:${APP_PORT:-8081}"

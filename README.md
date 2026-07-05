@@ -57,6 +57,12 @@ uv run python main.py
 
 服务默认监听 `0.0.0.0:8081`。
 
+可以通过 `APP_PORT` 修改监听端口：
+
+```bash
+APP_PORT=9000 uv run python main.py
+```
+
 ## 接口
 
 | 方法 | 路径 | 说明 |
@@ -128,6 +134,7 @@ cp .env.example .env
 
 ```dotenv
 DATA_SOURCE_CONFIG_UI_URI=https://your-domain.example/dataSyncConfig
+APP_PORT=8081
 ```
 
 构建并启动：
@@ -143,7 +150,7 @@ docker compose ps
 docker compose logs -f app
 ```
 
-服务只映射到宿主机 `127.0.0.1:8081`，建议通过 Caddy 对外提供 HTTPS 服务。
+`APP_PORT` 会同时控制后端监听端口和宿主机端口映射。服务只绑定宿主机环回地址，例如默认配置为 `127.0.0.1:8081`，建议通过 Caddy 对外提供 HTTPS 服务。修改端口后，也需要同步修改 Caddy 的 `reverse_proxy` 地址。
 
 更新部署：
 
