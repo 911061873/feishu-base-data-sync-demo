@@ -1,0 +1,12 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: feishu-base-data-sync-demo:latest
+    container_name: feishu-base-data-sync-demo
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_CONFIG_UI_URI: ${DATA_SOURCE_CONFIG_UI_URI:-}
+    ports:
+      - "127.0.0.1:8081:8081"

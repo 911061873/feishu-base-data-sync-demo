@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -33,10 +34,16 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.get("/meta.json", response_class=FileResponse)
-async def meta() -> FileResponse:
-    """返回数据连接器元信息。"""
-    return FileResponse(PROJECT_ROOT / "meta.json", media_type="application/json")
+@app.get("/meta.json")
+async def meta() -> dict[str, Any]:
+    """返回数据连接器元信息，并允许通过环境变量覆盖配置页面地址。"""
+    metadata: dict[str, Any] = json.loads(
+        (PROJECT_ROOT / "meta.json").read_text(encoding="utf-8")
+    )
+    config_ui_uri = os.getenv("DATA_SOURCE_CONFIG_UI_URI", "").strip()
+    if config_ui_uri:
+        metadata["extraData"]["dataSourceConfigUiUri"] = config_ui_uri
+    return metadata
 
 
 @app.get("/dataSyncConfig", response_class=FileResponse)

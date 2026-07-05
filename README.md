@@ -91,15 +91,14 @@ curl -X POST http://127.0.0.1:8081/api/records \
 
 ## 飞书连接器配置
 
-部署前请修改 `meta.json` 中的 `dataSourceConfigUiUri`，确保它是公网可访问的 HTTPS 地址：
+通过环境变量 `DATA_SOURCE_CONFIG_UI_URI` 动态设置配置页面地址。该地址必须是公网可访问的 HTTPS 地址：
 
-```json
-{
-  "extraData": {
-    "dataSourceConfigUiUri": "https://your-domain.example/dataSyncConfig"
-  }
-}
+```bash
+export DATA_SOURCE_CONFIG_UI_URI=https://your-domain.example/dataSyncConfig
+uv run python main.py
 ```
+
+未设置环境变量时，服务使用 `meta.json` 中的默认值。
 
 配置页面需要在飞书数据连接器窗口中打开。直接在普通浏览器访问只能预览页面，无法调用飞书前端 SDK。
 
@@ -116,6 +115,48 @@ your-domain.example {
 ```
 
 压缩由 Caddy 负责，FastAPI 后端不重复启用 GZip。
+
+## Docker 部署
+
+镜像采用多阶段构建：Node.js 阶段安装前端依赖并生成 `dist/`，最终 Python 镜像只包含运行依赖、后端源码和前端构建产物。
+
+复制环境变量示例并修改为实际域名：
+
+```bash
+cp .env.example .env
+```
+
+```dotenv
+DATA_SOURCE_CONFIG_UI_URI=https://your-domain.example/dataSyncConfig
+```
+
+构建并启动：
+
+```bash
+docker compose up -d --build
+```
+
+查看容器状态与日志：
+
+```bash
+docker compose ps
+docker compose logs -f app
+```
+
+服务只映射到宿主机 `127.0.0.1:8081`，建议通过 Caddy 对外提供 HTTPS 服务。
+
+更新部署：
+
+```bash
+git pull
+docker compose up -d --build
+```
+
+停止服务：
+
+```bash
+docker compose down
+```
 
 ## 开发说明
 
